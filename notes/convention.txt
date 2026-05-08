@@ -1,0 +1,14 @@
+we'll follow the convention <service-name><project-name><region><unique-suffix>
+
+ec2-scd-data-warehousing-ha
+kp-ec2-scd-data-warehousing-ha
+s3-scd-data-warehousing-ha
+
+ssh -i "kp-ec2-scd-data-warehousing-ha.pem" ec2-user@ec2-100-30-198-131.compute-1.amazonaws.com
+scp -r -i "kp-ec2-scd-data-warehousing-ha.pem" docker_exp ec2-user@ec2-100-30-198-131.compute-1.amazonaws.com:/home/ec2-user/docker_exp
+ssh -i "kp-ec2-scd-data-warehousing-ha.pem" ec2-user@ec2-100-30-198-131.compute-1.amazonaws.com -L 2081:localhost:2041 -L 4888:localhost:4888 -L 2080:localhost:2080 -L 8050:localhost:8050 -L 4141:localhost:4141
+
+pg-scd-data-warehousing-with-snowflake
+
+role-scd-data-warehousing-ha
+policy-scd-data-warehousing-ha
